@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/nginx/Dockerfile
+      args:
+        # 将以下两个变量替换为后端的实际公网地址（或通过环境传入）
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-https://api.example.com}
+        REACT_APP_WS_URL: ${REACT_APP_WS_URL:-wss://api.example.com/socket.io}
+        # 如需要展示流媒体，可设置为 HLS 入口；没有则可留空
+        REACT_APP_STREAM_URL: ${REACT_APP_STREAM_URL:-}
+    image: school-live-web:fe
+    container_name: school-live-web-fe
+    volumes:
+      - ./deploy/nginx/conf.d/fe.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${FE_HTTP_PORT:-80}:80"
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+groups:
+  - name: basic-alerts
+    rules:
+      - alert: NodeExporterDown
+        expr: up{job="node-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "node-exporter 实例不可用"
+          description: "实例 {{ $labels.instance }} 停止上报"
